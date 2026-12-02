@@ -174,5 +174,36 @@ create index if not exists lessons_module_position_idx on public.lessons(module_
 create index if not exists enrollments_user_course_idx on public.enrollments(user_id,course_id);
 create index if not exists progress_user_course_idx on public.lesson_progress(user_id,course_id);
 
+-- ===== Acréscimos da área de membros (mesmo conteúdo de migration_01.sql) =====
+alter table public.courses
+  add column if not exists allow_signup boolean not null default true;
+alter table public.lesson_progress
+  add column if not exists last_position_seconds integer not null default 0;
+alter table public.lesson_progress
+  add column if not exists last_accessed_at timestamptz;
+
+-- Identidade pública de cursos publicados (tela de login personalizada).
+create or replace function public.get_course_public(p_slug text)
+returns table (
+  id uuid, name text, slug text, subtitle text, description text,
+  logo_url text, banner_url text, primary_color text, secondary_color text,
+  allow_signup boolean
+)
+language sql stable security definer set search_path = public
+as $$
+  select c.id, c.name, c.slug, c.subtitle, c.description,
+         c.logo_url, c.banner_url, c.primary_color, c.secondary_color, c.allow_signup
+  from public.courses c
+  where c.slug = lower(p_slug) and c.status = 'published'
+  limit 1;
+$$;
+revoke all on function public.get_course_public(text) from public;
+grant execute on function public.get_course_public(text) to anon, authenticated;
+
+-- O aluno lê apenas a própria matrícula (necessário para verificar o acesso no app).
+drop policy if exists "enrollments read own" on public.enrollments;
+create policy "enrollments read own" on public.enrollments for select
+using (user_id = auth.uid());
+
 -- Observação: a primeira conta criada com o e-mail administrativo informado
 -- será reconhecida como administradora automaticamente pelo JWT do Supabase.
