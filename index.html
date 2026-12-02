@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plataforma de Cursos</title>
+<meta name="theme-color" content="#07111f">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#070d18;--panel:#0d192b;--panel2:#12223a;--line:#203653;--blue:#168cff;--cyan:#36d7f5;--txt:#f3f7ff;--muted:#9bb0ca;--danger:#ff657a;--good:#4cdb9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#10294a 0,transparent 38%),var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,var(--blue),#1765d6);color:white;font-weight:700}button.secondary{background:#172a43;border:1px solid var(--line)}button.danger{background:#542333;color:#ffdce2;border:1px solid #84394b}button.small{padding:7px 10px;font-size:13px}.hidden{display:none!important}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.wrap{max-width:1500px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:19px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#148cff,#42d9f3);display:grid;place-items:center;color:#06101d;font-weight:900}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}.side,.panel,.card,.authbox{background:rgba(13,25,43,.94);border:1px solid var(--line);border-radius:18px}.side{padding:16px;height:max-content;position:sticky;top:16px}.side button{width:100%;text-align:left;margin:4px 0;background:transparent;color:#c6d6eb}.side button.active,.side button:hover{background:#173353;color:white}.content{min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.heading h1{margin:0;font-size:27px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.card{overflow:hidden}.cover{width:100%;aspect-ratio:1.7;object-fit:cover;background:#132945}.cardbody{padding:15px}.card h3{margin:0 0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.panel{padding:20px;margin-bottom:18px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:#b9cce2}input,textarea,select{width:100%;background:#081321;color:white;border:1px solid #29415f;border-radius:10px;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}textarea{min-height:90px;resize:vertical}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{display:flex;justify-content:space-between;align-items:center;gap:12px}.item{display:flex;gap:14px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0a1626;margin:9px 0}.thumb{width:74px;height:96px;object-fit:cover;border-radius:8px;background:#19304c}.itemmain{flex:1;min-width:0}.itemmain strong{display:block}.pill{display:inline-block;border:1px solid #285078;color:#8ed7ff;background:#102945;padding:3px 8px;border-radius:99px;font-size:11px}.hero{width:100%;height:clamp(145px,24vw,300px);object-fit:cover;border-radius:17px;background:#132945}.modulegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.modulecard{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0d1b2d}.modulecard img{width:100%;aspect-ratio:0.7;object-fit:cover;background:#19304c}.modulecard .cardbody{padding:12px}.player{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.lessonrow{padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#0a1626}.auth{min-height:100vh;display:grid;place-items:center;padding:20px}.authbox{width:min(440px,100%);padding:28px}.authbox h1{margin:0 0 5px}.authbox .field{margin:14px 0}.notice{padding:12px 14px;border:1px solid #315477;background:#102641;border-radius:11px;color:#cce5ff;margin:12px 0}.empty{padding:35px;text-align:center;border:1px dashed #34506e;border-radius:15px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{background:#13263e}.tabs button.active{background:#176fc9}.toast{position:fixed;right:20px;bottom:20px;background:#15304d;border:1px solid #3a648a;padding:13px 17px;border-radius:12px;z-index:10;max-width:90vw}.menuToggle{display:none}
+@media(max-width:800px){.wrap{padding:15px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.side button{white-space:nowrap;width:auto}.heading h1{font-size:22px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start}.modulegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.modulegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modulecard .cardbody{padding:9px}.item{align-items:flex-start}.thumb{width:60px;height:82px}.wrap{padding:11px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div id="authView" class="auth">
+  <div class="authbox">
+    <div class="brand"><div class="brandmark">C</div><span id="brandTitle">Área de Cursos</span></div>
+    <h1 id="authTitle" style="margin-top:24px">Acesse sua conta</h1>
+    <p class="muted" id="authSubtitle">Entre para continuar seus estudos.</p>
+    <div id="authMessage" class="notice hidden"></div>
+    <form id="authForm">
+      <div class="field"><label>E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="seu@email.com"></div>
+      <div class="field"><label>Senha</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres"></div>
+      <div id="nameField" class="field hidden"><label>Nome completo</label><input id="authName" autocomplete="name" placeholder="Seu nome"></div>
+      <button id="authSubmit" style="width:100%;margin-top:8px">Entrar</button>
+    </form>
+    <div class="row" style="justify-content:space-between;margin-top:15px">
+      <button class="secondary small" id="toggleSignup">Criar conta</button>
+      <button class="secondary small" id="forgotBtn">Esqueci a senha</button>
+    </div>
+    <p class="tiny" style="margin-top:20px">Acesso protegido por e-mail e senha. Não utilizamos login Google.</p>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="brandmark">C</div><span id="appBrand">Minha plataforma</span></div>
+    <div class="row"><span id="userLabel" class="tiny"></span><button class="secondary small" id="logoutBtn">Sair</button></div>
+  </header>
+  <div class="layout">
+    <aside class="side" id="nav">
+      <button data-view="courses" class="active">▦ &nbsp; Meus cursos</button>
+      <button data-view="students">♙ &nbsp; Alunos e acessos</button>
+      <button data-view="settings">⚙ &nbsp; Configurações</button>
+    </aside>
+    <main class="content">
+      <section id="adminCourses">
+        <div class="heading"><div><h1>Meus cursos</h1><div class="muted">Crie e gerencie cursos independentes.</div></div><button id="newCourseBtn">＋ Criar novo curso</button></div>
+        <div id="coursesGrid" class="grid"></div>
+      </section>
+      <section id="courseEditor" class="hidden">
+        <div class="heading"><div><button class="secondary small" id="backCourses">← Cursos</button><h1 id="editCourseTitle" style="margin-top:10px">Gerenciar curso</h1></div><button id="saveCourseBtn">Salvar alterações</button></div>
+        <div class="panel">
+          <h3>Informações e identidade</h3>
+          <div class="formgrid">
+            <div class="field"><label>Nome do curso</label><input id="cName"></div>
+            <div class="field"><label>Slug exclusivo (link)</label><input id="cSlug" placeholder="meu-curso"></div>
+            <div class="field full"><label>Subtítulo</label><input id="cSubtitle"></div>
+            <div class="field full"><label>Descrição</label><textarea id="cDescription"></textarea></div>
+            <div class="field"><label>URL do logotipo (imagem)</label><input id="cLogo" placeholder="https://..."></div>
+            <div class="field"><label>URL do banner (1760 × 400 recomendado)</label><input id="cBanner" placeholder="https://..."></div>
+            <div class="field"><label>Cor principal</label><input id="cPrimary" type="color" value="#168cff"></div>
+            <div class="field"><label>Cor secundária</label><input id="cSecondary" type="color" value="#36d7f5"></div>
+            <div class="field"><label>Status</label><select id="cStatus"><option value="draft">Rascunho</option><option value="published">Publicado</option></select></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="split"><div><h3 style="margin:0">Módulos</h3><span class="tiny">Adicione, edite, exclua e reordene.</span></div><button id="addModuleBtn">＋ Adicionar módulo</button></div>
+          <div id="modulesList"></div>
+        </div>
+        <div class="panel">
+          <h3>Link exclusivo</h3><div class="row"><input id="courseLink" readonly><button class="secondary" id="copyLinkBtn">Copiar link</button></div>
+        </div>
+      </section>
+      <section id="studentsView" class="hidden">
+        <div class="heading"><div><h1>Alunos e acessos</h1><div class="muted">Libere ou revogue o acesso individualmente por curso.</div></div></div>
+        <div class="panel">
+          <h3>Autorizar aluno</h3>
+          <div class="formgrid">
+            <div class="field"><label>E-mail do aluno (conta já cadastrada)</label><input id="enrollEmail" type="email" placeholder="aluno@email.com"></div>
+            <div class="field"><label>Curso</label><select id="enrollCourse"></select></div>
+          </div>
+          <button id="grantBtn" style="margin-top:12px">Liberar acesso</button>
+        </div>
+        <div class="panel"><h3>Matrículas cadastradas</h3><div id="enrollmentsList"></div></div>
+      </section>
+      <section id="settingsView" class="hidden">
+        <div class="heading"><div><h1>Configurações</h1><div class="muted">Identidade geral da plataforma.</div></div></div>
+        <div class="panel">
+          <div class="field"><label>Nome exibido na plataforma</label><input id="platformName" placeholder="Minha plataforma de cursos"></div>
+          <button id="saveSettings" style="margin-top:12px">Salvar nome</button>
+          <div class="notice">Administrador autorizado: <strong>jvdograujoana@gmail.com</strong>. A permissão é validada no banco de dados, não apenas na interface.</div>
+        </div>
+      </section>
+      <section id="studentHome" class="hidden">
+        <div class="heading"><div><h1>Meus cursos</h1><div class="muted">Cursos liberados para sua conta.</div></div></div>
+        <div id="studentCourses" class="grid"></div>
+      </section>
+      <section id="studentCourse" class="hidden">
+        <div class="heading"><button class="secondary small" id="backStudent">← Meus cursos</button></div>
+        <div id="studentCourseContent"></div>
+      </section>
+      <section id="watchView" class="hidden">
+        <div class="heading"><button class="secondary small" id="backLessons">← Voltar às aulas</button></div>
+        <div id="watchContent"></div>
+      </section>
+    </main>
+  </div>
+</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+/* 1) COLOQUE A URL E A CHAVE ANON DO SEU PROJETO SUPABASE AQUI.
+   Nunca coloque service_role key neste arquivo. */
+const SUPABASE_URL = "sb_publishable_dahalXnplCckDvgkMh3V5w_ACaR1onJ";
+const SUPABASE_ANON_KEY = "sb_secret_LHJLM5mrHxXMsw4IlzWhAw_QcsKd_vW";
+const ADMIN_EMAIL = "jvdograujoana@gmail.com";
+const db = (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("ey"))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+let user=null, isAdmin=false, currentCourse=null, currentModule=null, currentLesson=null, authMode="login";
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function slugify(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function showAuth(msg=""){ $("appView").classList.add("hidden");$("authView").classList.remove("hidden"); if(msg){$("authMessage").textContent=msg;$("authMessage").classList.remove("hidden")} }
+function showApp(){ $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("userLabel").textContent=user.email; $("nav").classList.toggle("hidden",!isAdmin); }
+function setView(id){["adminCourses","courseEditor","studentsView","settingsView","studentHome","studentCourse","watchView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function requireDb(){if(!db){showAuth("Configure SUPABASE_URL e SUPABASE_ANON_KEY no início do arquivo e execute o SQL fornecido em schema.sql.");throw Error("Supabase não configurado")}}
+async function call(q){const {data,error}=await q;if(error)throw error;return data}
+function ytId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()}catch{}return null}
+function ytEmbed(url){const id=ytId(url);return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`:null}
+async function init(){if(!db){showAuth("Antes de usar: configure as credenciais Supabase no código e execute schema.sql.");return}
+ const {data:{session}}=await db.auth.getSession();if(session)await onLogin(session.user);
+ db.auth.onAuthStateChange(async(_event,session)=>{if(session&&!user)await onLogin(session.user);else if(!session){user=null;showAuth()}});
+}
+async function onLogin(u){user=u;isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL;showApp();if(isAdmin){setView("adminCourses");await loadCourses()}else{ $("nav").classList.add("hidden");setView("studentHome");await loadStudentCourses();const slug=new URLSearchParams(location.search).get("curso");if(slug)await routeCourse()}}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();try{requireDb();const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(authMode==="signup"){const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:$("authName").value.trim()}}});if(error)throw error;toast("Cadastro enviado. Confirme seu e-mail se a confirmação estiver ativada.");if(data.session)await onLogin(data.user)}
+ else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await onLogin(data.user)}
+ }catch(e){toast(e.message||"Não foi possível autenticar") }});
+$("toggleSignup").onclick=()=>{authMode=authMode==="login"?"signup":"login";$("authTitle").textContent=authMode==="signup"?"Criar sua conta":"Acesse sua conta";$("authSubtitle").textContent=authMode==="signup"?"Cadastre-se com e-mail e senha.":"Entre para continuar seus estudos.";$("nameField").classList.toggle("hidden",authMode!=="signup");$("authSubmit").textContent=authMode==="signup"?"Criar conta":"Entrar";$("toggleSignup").textContent=authMode==="signup"?"Já tenho conta":"Criar conta"};
+$("forgotBtn").onclick=async()=>{try{requireDb();const email=$("authEmail").value.trim();if(!email)throw Error("Informe seu e-mail primeiro.");const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;toast("Se o e-mail existir, você receberá instruções de recuperação.")}catch(e){toast(e.message)}};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();user=null;showAuth()};
+async function loadCourses(){try{const rows=await call(db.from("courses").select("*").order("created_at",{ascending:false}));$("coursesGrid").innerHTML=rows.length?rows.map(c=>`<article class="card"><img class="cover" src="${esc(c.banner_url||"https://placehold.co/800x450/10223a/8ecbff?text=Curso")}" alt=""><div class="cardbody"><div class="split"><h3>${esc(c.name)}</h3><span class="pill">${c.status==="published"?"Publicado":"Rascunho"}</span></div><p class="muted">${esc(c.subtitle||"")}</p><div class="actions"><button class="small" onclick="editCourse('${c.id}')">Gerenciar</button><button class="secondary small" onclick="copyCourse('${esc(c.slug)}')">Copiar link</button><button class="danger small" onclick="deleteCourse('${c.id}')">Excluir</button></div></div></article>`).join(""):'<div class="empty">Você ainda não criou cursos. Clique em “Criar novo curso”.</div>';}catch(e){toast(e.message)}}
+$("newCourseBtn").onclick=()=>openCourseForm();
+function openCourseForm(c=null){currentCourse=c;setView("courseEditor");$("editCourseTitle").textContent=c?"Gerenciar curso":"Criar novo curso";$("cName").value=c?.name||"";$("cSlug").value=c?.slug||"";$("cSubtitle").value=c?.subtitle||"";$("cDescription").value=c?.description||"";$("cLogo").value=c?.logo_url||"";$("cBanner").value=c?.banner_url||"";$("cPrimary").value=c?.primary_color||"#168cff";$("cSecondary").value=c?.secondary_color||"#36d7f5";$("cStatus").value=c?.status||"draft";$("courseLink").value=c?`${location.origin}${location.pathname}?curso=${c.slug}`:"Será gerado após salvar";$("modulesList").innerHTML="";if(c)loadModules(c.id)}
+window.editCourse=async id=>{try{const c=await call(db.from("courses").select("*").eq("id",id).single());openCourseForm(c)}catch(e){toast(e.message)}};
+$("cName").addEventListener("input",()=>{if(!currentCourse)$("cSlug").value=slugify($("cName").value)});
+$("saveCourseBtn").onclick=async()=>{try{const payload={name:$("cName").value.trim(),slug:slugify($("cSlug").value),subtitle:$("cSubtitle").value,description:$("cDescription").value,logo_url:$("cLogo").value,banner_url:$("cBanner").value,primary_color:$("cPrimary").value,secondary_color:$("cSecondary").value,status:$("cStatus").value,created_by:user.id};if(!payload.name||!payload.slug)throw Error("Nome e slug são obrigatórios.");let result;if(currentCourse)result=await call(db.from("courses").update(payload).eq("id",currentCourse.id).select().single());else result=await call(db.from("courses").insert(payload).select().single());currentCourse=result;$("courseLink").value=`${location.origin}${location.pathname}?curso=${result.slug}`;$("editCourseTitle").textContent=result.name;toast("Curso salvo.");await loadModules(result.id)}catch(e){toast(e.message)}};
+$("backCourses").onclick=()=>{setView("adminCourses");loadCourses()};
+window.copyCourse=slug=>navigator.clipboard.writeText(`${location.origin}${location.pathname}?curso=${slug}`).then(()=>toast("Link copiado."));
+$("copyLinkBtn").onclick=()=>navigator.clipboard.writeText($("courseLink").value).then(()=>toast("Link copiado."));
+window.deleteCourse=async id=>{if(!confirm("Excluir este curso e seus módulos e aulas?"))return;try{await call(db.from("courses").delete().eq("id",id));toast("Curso excluído.");loadCourses()}catch(e){toast(e.message)}};
+async function loadModules(courseId){try{const mods=await call(db.from("modules").select("*").eq("course_id",courseId).order("position"));$("modulesList").innerHTML=mods.length?mods.map(m=>`<div class="item"><img class="thumb" src="${esc(m.cover_url||"https://placehold.co/440x630/142944/8ecbff?text=Modulo")}" alt=""><div class="itemmain"><strong>${esc(m.title)}</strong><span class="tiny">${esc(m.description||"")}</span><div class="actions"><button class="small" onclick="manageModule('${m.id}')">Aulas / editar</button><button class="secondary small" onclick="moveModule('${m.id}',-1)">↑</button><button class="secondary small" onclick="moveModule('${m.id}',1)">↓</button><button class="danger small" onclick="removeModule('${m.id}')">Excluir</button></div></div></div>`).join(""):'<div class="empty">Nenhum módulo criado.</div>'}catch(e){toast(e.message)}}
+$("addModuleBtn").onclick=async()=>{if(!currentCourse){toast("Salve o curso antes de adicionar módulos.");return}const title=prompt("Nome do módulo:");if(!title)return;const description=prompt("Descrição do módulo:")||"";const cover_url=prompt("URL da capa vertical (440 × 630 recomendado):")||"";try{const existing=await call(db.from("modules").select("id").eq("course_id",currentCourse.id));await call(db.from("modules").insert({course_id:currentCourse.id,title,description,cover_url,position:existing.length}));await loadModules(currentCourse.id);toast("Módulo criado.")}catch(e){toast(e.message)}};
+window.manageModule=async id=>{try{const m=await call(db.from("modules").select("*").eq("id",id).single());const title=prompt("Nome do módulo:",m.title);if(title===null)return;const description=prompt("Descrição:",m.description||"")??m.description;const cover_url=prompt("URL da capa:",m.cover_url||"")??m.cover_url;await call(db.from("modules").update({title,description,cover_url}).eq("id",id));const lessons=await call(db.from("lessons").select("*").eq("module_id",id).order("position"));let choice=prompt("Aulas deste módulo:\n"+lessons.map((l,i)=>`${i+1}. ${l.title}`).join("\n")+"\n\nDigite N para nova aula ou o número de uma aula para editar.");if(choice?.toLowerCase()==="n"){const t=prompt("Título da aula:");if(!t)return;const url=prompt("Link do YouTube:");if(!url||!ytId(url))throw Error("Link do YouTube inválido.");const desc=prompt("Descrição da aula:")||"";await call(db.from("lessons").insert({module_id:id,title:t,youtube_url:url,description:desc,position:lessons.length}))}else if(choice&&Number(choice)>=1&&Number(choice)<=lessons.length){const l=lessons[Number(choice)-1];const action=prompt("Digite E para editar ou X para excluir.");if(action?.toLowerCase()==="x"){if(confirm("Excluir aula?"))await call(db.from("lessons").delete().eq("id",l.id))}else if(action?.toLowerCase()==="e"){const t=prompt("Título:",l.title);if(t===null)return;const url=prompt("Link YouTube:",l.youtube_url);if(!url||!ytId(url))throw Error("Link do YouTube inválido.");const desc=prompt("Descrição:",l.description||"")??l.description;await call(db.from("lessons").update({title:t,youtube_url:url,description:desc}).eq("id",l.id))}}await loadModules(currentCourse.id);toast("Módulo atualizado.")}catch(e){toast(e.message)}};
+window.removeModule=async id=>{if(!confirm("Excluir módulo e todas as aulas?"))return;try{await call(db.from("modules").delete().eq("id",id));await loadModules(currentCourse.id)}catch(e){toast(e.message)}};
+window.moveModule=async(id,delta)=>{try{const list=await call(db.from("modules").select("*").eq("course_id",currentCourse.id).order("position"));const i=list.findIndex(x=>x.id===id),j=i+delta;if(j<0||j>=list.length)return;await call(db.from("modules").update({position:list[j].position}).eq("id",list[i].id));await call(db.from("modules").update({position:list[i].position}).eq("id",list[j].id));loadModules(currentCourse.id)}catch(e){toast(e.message)}};
+async function loadStudentCourses(){try{const rows=await call(db.from("enrollments").select("course_id,courses(*)").eq("user_id",user.id).eq("active",true));$("studentCourses").innerHTML=rows.length?rows.filter(x=>x.courses?.status==="published").map(x=>{const c=x.courses;return `<article class="card"><img class="cover" src="${esc(c.banner_url||"https://placehold.co/800x450/10223a/8ecbff?text=Curso")}"><div class="cardbody"><h3>${esc(c.name)}</h3><p class="muted">${esc(c.subtitle||"")}</p><button onclick="openStudentCourse('${c.id}')">Acessar curso</button></div></article>`}).join(""):'<div class="empty">Nenhum curso liberado para sua conta. Solicite ao administrador a liberação do acesso.</div>'}catch(e){toast(e.message)}}
+window.openStudentCourse=async id=>{try{const c=await call(db.from("courses").select("*").eq("id",id).single());const allowed=await call(db.from("enrollments").select("id").eq("course_id",id).eq("user_id",user.id).eq("active",true));if(!allowed.length)throw Error("Você não tem acesso a este curso.");const mods=await call(db.from("modules").select("*").eq("course_id",id).order("position"));let content=`<h1>${esc(c.name)}</h1><p class="muted">${esc(c.subtitle||"")}</p>${c.banner_url?`<img class="hero" src="${esc(c.banner_url)}">`:""}<p>${esc(c.description||"")}</p><div class="modulegrid">`;for(const m of mods){content+=`<article class="modulecard"><img src="${esc(m.cover_url||"https://placehold.co/440x630/142944/8ecbff?text=Modulo")}"><div class="cardbody"><span class="tiny">MÓDULO</span><h3>${esc(m.title)}</h3><p class="tiny">${esc(m.description||"")}</p><button class="small" onclick="showLessons('${m.id}','${c.id}')">Acessar</button></div></article>`}content+="</div>";$("studentCourseContent").innerHTML=content;setView("studentCourse")}catch(e){toast(e.message)}};
+window.showLessons=async(moduleId,courseId)=>{try{const m=await call(db.from("modules").select("*").eq("id",moduleId).single());const lessons=await call(db.from("lessons").select("*").eq("module_id",moduleId).order("position"));$("studentCourseContent").innerHTML=`<h1>${esc(m.title)}</h1><p class="muted">${esc(m.description||"")}</p>${m.cover_url?`<img class="hero" src="${esc(m.cover_url)}">`:""}<h3>Aulas</h3>${lessons.length?lessons.map((l,i)=>`<div class="lessonrow split"><div><span class="pill">AULA ${i+1}</span><strong style="display:block;margin-top:5px">${esc(l.title)}</strong><span class="tiny">${esc(l.description||"")}</span></div><button class="small" onclick="watchLesson('${l.id}','${courseId}','${moduleId}')">▶ Assistir</button></div>`).join(""):'<div class="empty">Este módulo ainda não possui aulas.</div>'}`}catch(e){toast(e.message)}};
+window.watchLesson=async(id,courseId,moduleId)=>{try{const l=await call(db.from("lessons").select("*").eq("id",id).single());const embed=ytEmbed(l.youtube_url);if(!embed)throw Error("Link do YouTube inválido.");await db.from("lesson_progress").upsert({user_id:user.id,lesson_id:id,course_id:courseId,completed:false},{onConflict:"user_id,lesson_id",ignoreDuplicates:true});$("watchContent").innerHTML=`<h1>${esc(l.title)}</h1><p class="muted">${esc(l.description||"")}</p><iframe class="player" src="${embed}" title="${esc(l.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="row" style="margin-top:14px"><button id="completeLesson">Marcar como concluída</button></div>`;$("completeLesson").onclick=async()=>{try{await call(db.from("lesson_progress").upsert({user_id:user.id,lesson_id:id,course_id:courseId,completed:true,completed_at:new Date().toISOString()},{onConflict:"user_id,lesson_id"}));toast("Aula marcada como concluída.")}catch(e){toast(e.message)}};setView("watchView");window.lastModule=moduleId;window.lastCourse=courseId}catch(e){toast(e.message)}};
+$("backStudent").onclick=()=>{setView("studentHome");loadStudentCourses()};
+$("backLessons").onclick=()=>{if(window.lastModule)showLessons(window.lastModule,window.lastCourse);else setView("studentHome")};
+async function loadEnrollments(){try{const rows=await call(db.from("enrollments").select("id,user_id,course_id,active,created_at,courses(name)").order("created_at",{ascending:false}));$("enrollmentsList").innerHTML=rows.length?rows.map(r=>`<div class="item"><div class="itemmain"><strong>${esc(r.user_id)}</strong><span class="tiny">${esc(r.courses?.name||"Curso removido")} · ${r.active?"Ativo":"Bloqueado"}</span></div><button class="${r.active?"danger":"small"} small" onclick="toggleEnrollment('${r.id}',${!r.active})">${r.active?"Bloquear":"Liberar"}</button></div>`).join(""):'<div class="empty">Nenhuma matrícula cadastrada.</div>'}catch(e){toast(e.message)}}
+$("grantBtn").onclick=async()=>{try{const email=$("enrollEmail").value.trim().toLowerCase(),course_id=$("enrollCourse").value;if(!email||!course_id)throw Error("Informe o e-mail e o curso.");const prof=await call(db.from("profiles").select("id").ilike("email",email).single());await call(db.from("enrollments").upsert({user_id:prof.id,course_id,active:true},{onConflict:"user_id,course_id"}));toast("Acesso liberado.");$("enrollEmail").value="";loadEnrollments()}catch(e){toast("Não foi possível liberar: "+e.message+". O aluno precisa criar a conta primeiro.")}};
+window.toggleEnrollment=async(id,active)=>{try{await call(db.from("enrollments").update({active}).eq("id",id));loadEnrollments();toast(active?"Acesso liberado":"Acesso bloqueado")}catch(e){toast(e.message)}};
+async function loadCourseOptions(){const rows=await call(db.from("courses").select("id,name").order("name"));$("enrollCourse").innerHTML=rows.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}
+$("saveSettings").onclick=()=>{localStorage.setItem("platformName",$("platformName").value.trim());$("appBrand").textContent=$("platformName").value.trim()||"Minha plataforma";toast("Nome salvo neste navegador.")};
+$("nav").addEventListener("click",async e=>{const b=e.target.closest("button[data-view]");if(!b)return;document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(b.dataset.view==="courses"){setView("adminCourses");loadCourses()}if(b.dataset.view==="students"){setView("studentsView");await loadCourseOptions();await loadEnrollments()}if(b.dataset.view==="settings"){setView("settingsView");$("platformName").value=localStorage.getItem("platformName")||""}});
+$("appBrand").textContent=localStorage.getItem("platformName")||"Minha plataforma";
+async function routeCourse(){const slug=new URLSearchParams(location.search).get("curso");if(!slug||!user||isAdmin)return;try{const c=await call(db.from("courses").select("id").eq("slug",slug).eq("status","published").single());await openStudentCourse(c.id)}catch(e){toast("Curso não encontrado ou acesso não autorizado.")}}
+init().then(()=>{setTimeout(routeCourse,900)});
+</script>
+</body>
+</html>
