@@ -115,11 +115,15 @@
 <script>
 /* 1) COLOQUE A URL E A CHAVE ANON DO SEU PROJETO SUPABASE AQUI.
    Nunca coloque service_role key neste arquivo. */
+
 const SUPABASE_URL = "https://awyllateyinvhhtvuljx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_dahalXnplCckDvgkMh3V5w_ACaR1onJ";
 const ADMIN_EMAIL = "jvdograujoana@gmail.com";
-const db = (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("ey"))
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const db = (window.supabase && SUPABASE_URL.startsWith("https://") && (SUPABASE_ANON_KEY.startsWith("ey") || SUPABASE_ANON_KEY.startsWith("sb_publishable_")))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
 
 let user=null, isAdmin=false, currentCourse=null, currentModule=null, currentLesson=null, authMode="login";
 const $=id=>document.getElementById(id);
